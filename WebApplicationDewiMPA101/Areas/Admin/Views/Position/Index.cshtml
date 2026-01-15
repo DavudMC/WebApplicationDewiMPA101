@@ -1,0 +1,33 @@
+﻿
+@model List<PositionGetVM>
+<div class="container">
+    <div class="row">
+        <div class="col-2">
+            <a asp-action="Create" class="btn btn-success">Create</a>
+        </div>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var postion in Model)
+                {
+                    <tr>
+                        <th scope="row">@postion.Id</th>
+                        <td>@postion.Name</td>
+                        <td>
+                            <a asp-action="Delete" asp-route-id="@postion.Id" class="btn btn-danger">Delete</a>
+                            <a asp-action="Update" asp-route-id="@postion.Id" class="btn btn-warning">Update</a>
+                        </td>
+                        
+                    </tr>
+                }
+                
+                
+            </tbody>
+        </table>
+    </div>
+</div>
